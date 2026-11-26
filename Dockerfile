@@ -1,7 +1,14 @@
-FROM node:16
+
+FROM node:22-alpine
+
+WORKDIR /app
+
+COPY package*.json ./
+
+RUN npm ci
 
 COPY . .
 
-RUN npm install
+EXPOSE 8080
 
-CMD node index.js
+CMD ["npm", "start"]
